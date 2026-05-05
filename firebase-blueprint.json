@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "A group for professionals with the same job title",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "memberCount": { "type": "number" },
+        "category": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A post shared within a community",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "content": { "type": "string" },
+        "communityId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "likes": { "type": "number" }
+      },
+      "required": ["authorId", "content", "communityId"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "A job opportunity",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "location": { "type": "string" },
+        "description": { "type": "string" },
+        "postedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["Full-time", "Part-time", "Contract", "Remote"] },
+        "industry": { "type": "string" },
+        "experienceLevel": { "type": "string", "enum": ["Entry", "Mid", "Senior", "Executive"] }
+      },
+      "required": ["title", "company"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Global users collection"
+    },
+    "communities": {
+      "schema": "Community",
+      "description": "Job-based communities"
+    },
+    "posts": {
+      "schema": "Post",
+      "description": "Feed posts within communities"
+    },
+    "jobs": {
+      "schema": "Job",
+      "description": "Job opportunities board"
+    }
+  }
+}
